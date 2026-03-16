@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand: #4a8c99;
+  --color-brand-light: #5fa8b6;
+  --color-brand-dark: #3a7080;
+}
+
+:root {
+  --c-bg: #f0f0f0;
+  --c-bg-alt: #e4e8ea;
+  --c-bg-card: #ffffff;
+  --c-fg: #2d3436;
+  --c-fg-sec: #636e72;
+  --c-fg-mut: #9ca3af;
+}
+
+.dark {
+  --c-bg: #111827;
+  --c-bg-alt: #1f2937;
+  --c-bg-card: #1e293b;
+  --c-fg: #f3f4f6;
+  --c-fg-sec: #9ca3af;
+  --c-fg-mut: #6b7280;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--c-bg);
+  color: var(--c-fg);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+@utility text-fg {
+  color: var(--c-fg);
+}
+@utility text-secondary {
+  color: var(--c-fg-sec);
+}
+@utility text-muted {
+  color: var(--c-fg-mut);
+}
+@utility bg-base {
+  background-color: var(--c-bg);
+}
+@utility bg-alt {
+  background-color: var(--c-bg-alt);
+}
+@utility bg-card {
+  background-color: var(--c-bg-card);
+}
+@utility bg-alt-blend {
+  background-color: color-mix(in srgb, var(--c-bg-alt) 50%, var(--c-bg));
+}
+@utility border-base {
+  border-color: var(--c-bg-alt);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--c-fg-mut);
+}
+
